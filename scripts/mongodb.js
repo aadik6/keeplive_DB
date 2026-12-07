@@ -75,13 +75,13 @@ export async function pingMongoCluster(
     };
   }
 
-  const client = new MongoClientClass(entry.uri, {
-    connectTimeoutMS: timeoutMs,
-    serverSelectionTimeoutMS: timeoutMs,
-    socketTimeoutMS: timeoutMs,
-  });
-
+  let client;
   try {
+    client = new MongoClientClass(entry.uri, {
+      connectTimeoutMS: timeoutMs,
+      serverSelectionTimeoutMS: timeoutMs,
+      socketTimeoutMS: timeoutMs,
+    });
     await client.connect();
     await client.db('admin').command({ ping: 1 });
     return {
@@ -97,10 +97,12 @@ export async function pingMongoCluster(
       error: redactSecrets(err),
     };
   } finally {
-    try {
-      await client.close();
-    } catch {
-      // Ignore close errors to avoid masking the primary check outcome.
+    if (client) {
+      try {
+        await client.close();
+      } catch {
+        // Ignore close errors to avoid masking the primary check outcome.
+      }
     }
   }
 }
