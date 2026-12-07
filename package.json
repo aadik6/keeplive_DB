@@ -1,0 +1,26 @@
+{
+  "name": "database-keepalive",
+  "version": "1.0.0",
+  "description": "Centralized keepalive and connectivity monitoring for MongoDB Atlas and Supabase projects via GitHub Actions",
+  "type": "module",
+  "main": "scripts/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node scripts/index.js",
+    "keepalive": "node scripts/index.js",
+    "check": "node --check scripts/index.js scripts/mongodb.js scripts/supabase.js scripts/logger.js"
+  },
+  "keywords": [
+    "mongodb",
+    "supabase",
+    "keepalive",
+    "github-actions",
+    "monitoring"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.15.0"
+  }
+}
